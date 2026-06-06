@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id              String   @id
+  username        String?
+  score           Int      @default(0)
+  energy          Int      @default(1000)
+  maxEnergy       Int      @default(1000)
+  clickValue      Int      @default(1)
+  upgradeLevels   String   @default("{}")
+  lastEnergySync  DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
